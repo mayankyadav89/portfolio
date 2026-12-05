@@ -1,6 +1,6 @@
 /* ==========================================================================
    ANIMATIONS & INTERACTION ENGINE STYLES
-   Mayank Yadav Portfolio — Motion-Rich, Interactive, Web3-Native Aesthetic
+   Mayank Yadav Portfolio | Restrained Editorial Interaction Styles
    ========================================================================== */
 
 /* ===== 1. Multi-Layer Custom Cursor System (Desktop Only) ===== */
@@ -267,7 +267,7 @@
   will-change: transform;
 }
 
-/* Mouse-tracking Radial Spotlight */
+/* Mouse-tracking Spotlight (restrained, subtle) */
 .product-showcase-card::before,
 .hat-product-card::before,
 .capability-item::before,
@@ -281,12 +281,12 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    480px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(167, 139, 250, 0.09),
+    420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(167, 139, 250, 0.06),
     transparent 65%
   );
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   border-radius: inherit;
   z-index: 1;
@@ -321,15 +321,13 @@
   position: fixed;
   inset: 0;
   z-index: 9999999;
-  background: radial-gradient(circle at center, rgba(167, 139, 250, 0.25) 0%, rgba(5, 5, 8, 0.95) 75%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(5, 5, 8, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .konami-matrix-beam.active {
@@ -416,11 +414,10 @@
   left: 0;
   width: 0%;
   height: 2.5px;
-  background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399);
+  background: var(--accent-violet, #a78bfa);
   z-index: 9999999;
   pointer-events: none;
-  transition: width 0.05s ease-out;
-  box-shadow: 0 0 12px rgba(167, 139, 250, 0.8);
+  transition: width 0.08s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ===== 7. Bi-Directional Cross-Highlight Pulse ===== */

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DATA LOADER & REGISTRY ENGINE — Mayank Yadav Founder Digital HQ
+ * DATA LOADER & REGISTRY ENGINE | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 (function () {

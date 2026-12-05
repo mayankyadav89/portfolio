@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SKILLS TAXONOMY EXPLORER — Mayank Yadav Founder Digital HQ
+ * SKILLS TAXONOMY EXPLORER | Mayank Yadav Founder Digital HQ
  * Dynamic Skills Matrix with Search, Category Filter & Bi-Directional Cross-Highlighting
  * ============================================================================
  */
@@ -194,6 +194,9 @@
 
   function getRelatedTarget(skillName, tags = []) {
     const combined = (skillName + ' ' + tags.join(' ')).toLowerCase();
+    if (combined.includes('undicide') || combined.includes('turso') || combined.includes('cloudflare r2') || combined.includes('razorpay') || combined.includes('resend') || combined.includes('pwa')) {
+      return 'undicide';
+    }
     if (combined.includes('rentro') || combined.includes('postgis') || combined.includes('redis') || combined.includes('marketplace') || combined.includes('escrow')) {
       return 'rentro';
     }

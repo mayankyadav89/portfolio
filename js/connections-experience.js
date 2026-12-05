@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CONNECTIONS & EXPERIENCE INTERACTIVE CONTROLLER — Mayank Yadav Digital HQ
+ * CONNECTIONS & EXPERIENCE INTERACTIVE CONTROLLER | Mayank Yadav Digital HQ
  * Bespoke 2D Editorial Directory & Multi-Dimensional Experience Architecture
  * ============================================================================
  */
@@ -66,6 +66,7 @@
       `;
 
       filtered.forEach(item => {
+        const isUndicide = item.id === 'undicide-product';
         const isGetNextIn = item.id === 'getnextin-product';
         const isMRIG = item.id === 'mrig-core';
         const isRentro = item.id === 'rentro-product';
@@ -75,14 +76,25 @@
 
         const dimensionsHtml = (item.dimensions || []).map(dim => `<span class="exp-dim-tag">${dim}</span>`).join('');
         const highlightsHtml = (item.highlights || []).map(h => `<li>${h}</li>`).join('');
-        const linksHtml = (item.links || []).map(link => `
-          <a href="${link.url}" ${link.internal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn ${link.url.includes('mrig.tech') || link.internal ? 'btn-primary' : 'btn-outline'} btn-sm">
+        const linksHtml = (item.links || []).map(link => {
+          const btnClass = link.url.includes('undicide.itsmayank.me')
+            ? 'btn-flagship'
+            : (link.url.includes('mrig.tech') || link.internal ? 'btn-primary' : 'btn-outline');
+          return `
+          <a href="${link.url}" ${link.internal ? '' : 'target="_blank" rel="noopener noreferrer"'} class="btn ${btnClass} btn-sm">
             <span>${link.label}</span>
           </a>
-        `).join('');
+        `;
+        }).join('');
 
         let visualAnchor = '';
-        if (isGetNextIn) {
+        if (isUndicide) {
+          visualAnchor = `
+            <div class="exp-visual-anchor undicide-anchor" title="UNDICIDE Digital Books & Tactile Reading">
+              <img src="assets/undicide-icon.png" alt="UNDICIDE App Icon" class="exp-product-icon" width="48" height="48" loading="lazy">
+            </div>
+          `;
+        } else if (isGetNextIn) {
           visualAnchor = `
             <div class="exp-visual-anchor getnextin-anchor" title="GetNextIn AI Product">
               <img src="assets/getnextin-icon.png" alt="GetNextIn Product Icon" class="exp-product-icon getnextin-icon-glow" width="48" height="48" loading="lazy">
@@ -274,7 +286,7 @@
                 ${item.canCopy ? `
                   <button type="button" class="conn-text-action conn-inline-copy-btn" data-copy-val="${item.rawValue || item.handle}">
                     <span class="action-label">Click to Copy</span>
-                    <span class="action-feedback">Copied! ✓</span>
+                    <span class="action-feedback">Copied</span>
                   </button>
                 ` : ''}
                 ${item.url ? `
@@ -350,7 +362,7 @@
       const feedback = card.querySelector('.action-feedback');
       const statusText = card.querySelector('.copy-status-text');
 
-      if (feedback) feedback.textContent = 'Copied to clipboard! ✓';
+      if (feedback) feedback.textContent = 'Copied to clipboard.';
       if (statusText) statusText.textContent = 'Copied';
 
       setTimeout(() => {

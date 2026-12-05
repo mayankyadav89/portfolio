@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SERVER & RESUME MANAGEMENT SYSTEM — Mayank Yadav Founder Digital HQ
+ * SERVER & RESUME MANAGEMENT SYSTEM | Mayank Yadav Founder Digital HQ
  * Run with: node server.js
  * ============================================================================
  */
@@ -403,8 +403,8 @@ function serveStaticFile(res, filePath) {
 
 // Start HTTP Server
 server.listen(PORT, () => {
-  console.log(`\n⚡ Mayank Yadav Founder Digital HQ running at: http://localhost:${PORT}`);
-  console.log(`🔒 Resume Management Service initialized.`);
-  console.log(`📄 Active Resume Download: http://localhost:${PORT}/api/resume/download`);
-  console.log(`🛡️  Admin Dashboard: http://localhost:${PORT}/admin\n`);
+  console.log(`\nMayank Yadav Founder Digital HQ running at: http://localhost:${PORT}`);
+  console.log(`Resume Management Service initialized.`);
+  console.log(`Active Resume Download: http://localhost:${PORT}/api/resume/download`);
+  console.log(`Admin Dashboard: http://localhost:${PORT}/admin\n`);
 });

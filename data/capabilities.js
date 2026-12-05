@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CAPABILITIES DATA MODULE — Mayank Yadav Founder Digital HQ
+ * CAPABILITIES DATA MODULE | Mayank Yadav Founder Digital HQ
  * Verified Core Competencies, Architectural Deep-Dives & Connected Work
  * ============================================================================
  */
@@ -21,13 +21,19 @@ const CAPABILITIES_DATA = [
       "System Boundaries & State Machines"
     ],
     technologies: [
-      "Next.js 15",
-      "TypeScript",
-      "PostgreSQL",
-      "Redis",
+      "Next.js / Node.js",
+      "Turso (LibSQL)",
+      "Cloudflare R2",
+      "Upstash Redis",
       "System Architecture"
     ],
     relatedWork: [
+      {
+        name: "UNDICIDE",
+        role: "Digital Books & Tactile Reader (undicide.itsmayank.me)",
+        url: "https://undicide.itsmayank.me",
+        isExternal: true
+      },
       {
         name: "MRIG Ecosystem",
         role: "Parent Architecture & Venture Core",
@@ -132,25 +138,31 @@ const CAPABILITIES_DATA = [
     id: "cap-04",
     index: "04",
     title: "Multi-Sided Marketplace Design",
-    tagline: "Physical asset liquidity mechanisms, escrow underwriting, condition verification, and supply-demand balancing.",
-    focus: "Eliminating illiquidity in physical equipment and commercial fleets through trust-minimized marketplace infrastructure. Formulating 16-angle digital condition inspection with cryptographic timestamps, distributed reservation locking, and split escrow.",
+    tagline: "Digital publishing commerce, physical asset liquidity mechanisms, escrow underwriting, and royalty ledgers.",
+    focus: "Building multi-sided marketplaces across digital publishing (UNDICIDE) and physical equipment (Rentro). Implementing watermarked Cloudflare R2 asset delivery, Razorpay webhook-verified payments, dynamic author royalty ledgers, 16-angle condition inspection, and distributed Redis concurrency locks.",
     accentColor: "var(--accent-amber)",
     accentDot: "amber",
     skills: [
-      "Multi-Sided Marketplace Unit Economics",
-      "16-Angle Condition Inspection Engine",
-      "Split Escrow & Damage Deposit Custody",
+      "Multi-Book Cart, Razorpay Webhooks & Resend PDF Invoices",
+      "Author Submissions & Dynamic Royalty Ledger",
+      "Watermarked Cloudflare R2 Streaming & Offline PWA Vault",
       "Distributed Concurrency Locks (15-min Redis TTL)",
-      "Geospatial Radius Queries (PostGIS ST_DWithin)"
+      "16-Angle Condition Inspection & Split Escrow Custody"
     ],
     technologies: [
-      "PostgreSQL + PostGIS",
-      "Redis Distributed Locks",
-      "Razorpay Route Escrow",
-      "Next.js 15",
-      "DigiLocker KYC"
+      "Turso (LibSQL) & PostgreSQL",
+      "Cloudflare R2 & IndexedDB PWA",
+      "Upstash Redis",
+      "Razorpay & Resend",
+      "Next.js / Node.js"
     ],
     relatedWork: [
+      {
+        name: "UNDICIDE",
+        role: "Live Publishing Marketplace (undicide.itsmayank.me)",
+        url: "https://undicide.itsmayank.me",
+        isExternal: true
+      },
       {
         name: "Rentro",
         role: "Verified Physical Asset Marketplace",

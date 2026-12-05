@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * FOUNDER IDENTITY SYSTEM — Mayank Yadav Founder Digital HQ
+ * FOUNDER IDENTITY SYSTEM | Mayank Yadav Founder Digital HQ
  * Centralized Single Source of Truth for Founder Identity & Profile Management
  * ============================================================================
  */
@@ -24,14 +24,14 @@
     domain: "itsmayank.me",
     avatar: null,
     title: "Technology Founder & Product Architect",
-    tagline: "Building at the intersection of AI, Web3 & Physical Asset Infrastructure",
-    subtitle: "Founder & CEO at MRIG Ecosystem (Rentro & GetNextIn) & Crypticard. Turning frontier technologies into scalable real-world operating systems.",
+    tagline: "Building UNDICIDE, AI Systems, Web3 Protocols & Physical Asset Infrastructure",
+    subtitle: "Creator of UNDICIDE (undicide.itsmayank.me) and Founder & CEO at MRIG Ecosystem (Rentro & GetNextIn) and Crypticard.",
     location: "Bhopal, Madhya Pradesh, India",
     status: {
-      text: "Building MRIG (Rentro & GetNextIn) & Exploring Frontier Web3",
+      text: "Live: UNDICIDE · Building MRIG (Rentro & GetNextIn)",
       active: true,
-      venture: "MRIG Ecosystem",
-      subVentures: ["Rentro (Physical Asset Marketplace)", "GetNextIn (AI Career Platform)"],
+      venture: "UNDICIDE & MRIG Ecosystem",
+      subVentures: ["UNDICIDE (Digital Books & Tactile Reading)", "Rentro (Physical Asset Marketplace)", "GetNextIn (AI Career Platform)"],
       mode: "Active Founder & Builder"
     },
     web3: {
@@ -342,7 +342,7 @@
             img.src = avatarSrc;
           }
           if (!img.alt || img.alt.includes('Founder')) {
-            img.alt = `${currentName} — Founder portrait`;
+            img.alt = `${currentName} portrait`;
           }
           img.onerror = () => {
             if (img.src !== DEFAULT_IDENTITY.avatar) {

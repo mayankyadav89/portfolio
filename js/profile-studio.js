@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROFILE STUDIO CONTROLLER — Mayank Yadav Founder Digital HQ
+ * PROFILE STUDIO CONTROLLER | Mayank Yadav Founder Digital HQ
  * Interactive Canvas Image Editor & Portrait Identity Management Surface
  * ============================================================================
  */

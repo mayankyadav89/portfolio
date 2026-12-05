@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SKILLS DATA MODULE — Mayank Yadav Founder Digital HQ
+ * SKILLS DATA MODULE | Mayank Yadav Founder Digital HQ
  * Verified Comprehensive Skill Taxonomy & Architectural Capabilities
  * ============================================================================
  */
@@ -137,13 +137,13 @@ const SKILLS_DATA = {
         },
         {
           name: "Multi-Sided Marketplace Design",
-          context: "Balancing supply-demand dynamics, asset liquidity curves, and host/renter onboarding in Rentro.",
-          tags: ["Rentro", "Marketplaces"]
+          context: "Balancing supply-demand dynamics, checkout workflows, dynamic author royalty ledgers, and asset liquidity across UNDICIDE and Rentro.",
+          tags: ["UNDICIDE", "Rentro", "Marketplaces"]
         },
         {
-          name: "Escrow & Dispute Resolution Architecture",
-          context: "Split escrow logic, multi-stage funds holding, automated release triggers, and damage deposit handling.",
-          tags: ["Fintech", "Escrow"]
+          name: "Razorpay Webhooks & PDF Invoicing",
+          context: "Multi-book cart checkout, cryptographic webhook verification, dynamic royalty ledger payouts, and automated Resend PDF invoices in UNDICIDE.",
+          tags: ["UNDICIDE", "Razorpay", "Resend"]
         },
         {
           name: "Dynamic Pricing Algorithms",
@@ -209,29 +209,34 @@ const SKILLS_DATA = {
       description: "Hands-on engineering tools used to build, test, and deploy responsive web and Web3 systems.",
       skills: [
         {
+          name: "Turso (LibSQL) & Full-Text Search Indexing",
+          context: "Automated PDF text extraction pipelines, full-text search indexing, and edge SQL persistence in UNDICIDE.",
+          tags: ["UNDICIDE", "Turso", "LibSQL"]
+        },
+        {
+          name: "Cloudflare R2 Streaming & Offline PWA Vault",
+          context: "Anti-piracy watermarked PDF streaming from Cloudflare R2 paired with IndexedDB and Service Worker offline reading vaults in UNDICIDE.",
+          tags: ["UNDICIDE", "Cloudflare R2", "PWA"]
+        },
+        {
           name: "PostgreSQL & PostGIS Spatial Search",
           context: "Geospatial radius queries, spatial indexing (ST_DWithin), and high-efficiency geo-filtering in Rentro.",
           tags: ["PostGIS", "Geo-Search"]
         },
         {
-          name: "Redis & Distributed Locking",
-          context: "In-memory caching and 15-minute lease distributed locking to eliminate double-booking in asset rental checkouts.",
-          tags: ["Redis", "Distributed Locks"]
+          name: "Upstash Redis & Distributed Locking",
+          context: "Edge rate limiting, caching, and 15-minute lease distributed locking across UNDICIDE and Rentro.",
+          tags: ["UNDICIDE", "Upstash Redis", "Distributed Locks"]
         },
         {
-          name: "Next.js 15 & Modern React",
-          context: "Server Components, App Router, SSR/SSG caching, and fluid component architectures.",
-          tags: ["Next.js 15", "Frontend"]
+          name: "Next.js, Node.js & Google OAuth",
+          context: "Server Components, App Router, SSR/SSG caching, OAuth 2.0 flows, and resilient client-side reading states.",
+          tags: ["UNDICIDE", "Next.js", "Google OAuth"]
         },
         {
           name: "IBM Cognos BI & Data Warehousing",
           context: "IBM Certified Developer credential in Cognos 10 BI; data warehouse schema design, ETL, and OLAP modeling.",
           tags: ["IBM Certified", "Data Warehousing"]
-        },
-        {
-          name: "Tailwind CSS & Design Systems",
-          context: "Building modular, accessible design tokens, micro-interactions, and responsive layout systems.",
-          tags: ["CSS Architecture", "Design Systems"]
         },
         {
           name: "Hardhat, Foundry & Web3 SDKs",

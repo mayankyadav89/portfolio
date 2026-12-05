@@ -1,15 +1,49 @@
 /**
  * ============================================================================
- * PROJECTS DATA MODULE — Mayank Yadav Founder Digital HQ
+ * PROJECTS DATA MODULE | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 const PROJECTS_DATA = [
+  {
+    id: "undicide",
+    name: "UNDICIDE",
+    featured: true,
+    flagship: true,
+    role: "Creator & Full-Stack Architect",
+    year: "2026 - Present",
+    stage: "Live Production",
+    category: "Digital Books, Literature & Academic Publications Platform",
+    tagline: "Universal Digital Books, Poetry, Literature & Academic Publications Marketplace",
+    oneLiner: "Digital publishing marketplace and integrated tactile reading platform combining 3D page-turn spreads, watermarked Cloudflare R2 streaming, offline PWA reading vaults, and automated author royalties.",
+    summary: "UNDICIDE is a live digital books, poetry, literature, and academic publications marketplace with an integrated tactile reading platform. Engineered end-to-end with a 3D page-turn reader, four editorial reading themes, watermarked R2 PDF streaming, offline IndexedDB vaults, Turso full-text indexing, and Razorpay webhook-verified commerce.",
+    links: {
+      website: "https://undicide.itsmayank.me",
+      caseStudy: "projects/undicide.html",
+      github: "https://github.com/mayankyadav89"
+    },
+    techStack: [
+      "Next.js / Node.js",
+      "Turso (LibSQL)",
+      "Cloudflare R2",
+      "Upstash Redis",
+      "Razorpay",
+      "Resend",
+      "Google OAuth",
+      "PWA"
+    ],
+    features: [
+      "Tactile 3D page-turn book reader with 4 editorial reading themes (Warm Paper, Crisp Editorial, Sepia Archival, OLED Midnight), 2-page desktop spread, lifetime page-pinned sticky notes, and studio-grade audiobook/TTS bar.",
+      "Anti-piracy watermarked PDF streaming from Cloudflare R2 paired with an offline PWA reading vault powered by IndexedDB and Service Workers.",
+      "Automated PDF text extraction and full-text search indexing backed by Turso cloud database.",
+      "Multi-book cart, Razorpay checkout with webhook verification, automated PDF invoice emails via Resend, author submissions, dynamic royalty ledger, and verified author badge workflow."
+    ]
+  },
   {
     id: "rentro",
     name: "Rentro",
     featured: true,
     role: "Founder & Product Architect",
-    year: "2026 — Present",
+    year: "2026 - Present",
     stage: "Actively Building / MVP Staging",
     category: "Physical Asset Marketplace (Product under MRIG)",
     tagline: "Rent Anything. Earn Anytime",
@@ -35,7 +69,7 @@ const PROJECTS_DATA = [
     name: "GetNextIn",
     featured: true,
     role: "Founder & Product Architect",
-    year: "2026 — Present",
+    year: "2026 - Present",
     stage: "Building / Staging",
     category: "AI Career & Skill Platform (Product under MRIG)",
     tagline: "AI-Powered Technical Assessment & Talent Matching",
@@ -59,7 +93,7 @@ const PROJECTS_DATA = [
     name: "MRIG Ecosystem",
     featured: false,
     role: "Founder & CEO",
-    year: "2026 — Present",
+    year: "2026 - Present",
     stage: "Parent Ecosystem Entity",
     category: "Parent Company & Asset Infrastructure",
     tagline: "Parent Company housing Rentro & GetNextIn",
@@ -96,7 +130,7 @@ const PROJECTS_DATA = [
     name: "Crypticard",
     featured: true,
     role: "Founder & CEO",
-    year: "2024 — 2026",
+    year: "2024 - 2026",
     stage: "Early-Stage Concept / R&D",
     category: "Decentralized Digital Identity & Verifiable Credentials",
     tagline: "Self-Sovereign Identity for the Web3 Era",
@@ -126,7 +160,7 @@ const PROJECTS_DATA = [
     name: "SVG AegisVault",
     featured: true,
     role: "Architect & Lead Developer",
-    year: "2024 — 2025",
+    year: "2024 - 2025",
     stage: "Experimental Smart Wallet",
     category: "Account Abstraction & Web3 Security",
     tagline: "ERC-4337 Hybrid Smart Account with Passkey Auth",
@@ -156,7 +190,7 @@ const PROJECTS_DATA = [
     name: "Ecoties",
     featured: false,
     role: "Founder & Ideator",
-    year: "2023 — 2024",
+    year: "2023 - 2024",
     stage: "Idea & Strategic Concept",
     category: "Green Tech & Sustainability Ledger",
     tagline: "Verifiable Environmental Impact Infrastructure",

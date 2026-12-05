@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CAPABILITIES INTERACTIVE ACCORDION CONTROLLER — Mayank Yadav Digital HQ
+ * CAPABILITIES INTERACTIVE ACCORDION CONTROLLER | Mayank Yadav Digital HQ
  * Fully Accessible, Smooth Animated Editorial Capability Expansion Matrix
  * ============================================================================
  */
@@ -49,7 +49,7 @@
               id="cap-btn-${item.id}"
               aria-expanded="${isOpen ? 'true' : 'false'}"
               aria-controls="cap-panel-${item.id}"
-              aria-label="${item.title} — ${isOpen ? 'Collapse details' : 'Expand details'}"
+              aria-label="${item.title}: ${isOpen ? 'Collapse details' : 'Expand details'}"
             >
               <div class="cap-left-group">
                 <span class="cap-index">${item.index}</span>
@@ -186,7 +186,7 @@
           if (trigger) {
             trigger.setAttribute('aria-expanded', 'true');
             const title = item.querySelector('.cap-name')?.textContent || '';
-            trigger.setAttribute('aria-label', `${title} — Collapse details`);
+            trigger.setAttribute('aria-label', `${title}: Collapse details`);
           }
           if (panel) {
             panel.removeAttribute('hidden');
@@ -196,7 +196,7 @@
           if (trigger) {
             trigger.setAttribute('aria-expanded', 'false');
             const title = item.querySelector('.cap-name')?.textContent || '';
-            trigger.setAttribute('aria-label', `${title} — Expand details`);
+            trigger.setAttribute('aria-label', `${title}: Expand details`);
           }
           if (panel) {
             // Wait for transition to end before setting hidden attribute

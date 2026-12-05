@@ -13,9 +13,9 @@ const BLOCKS_DATA = [
     name: "Genesis Core",
     category: "Founder Identity",
     type: "GENESIS",
-    title: "Mayank Yadav — Founder Genesis Core",
+    title: "Mayank Yadav | Founder Genesis Core",
     subtitle: "Technology Founder & Product Architect",
-    timestamp: "2021 — Active",
+    timestamp: "2021 - Active",
     hash: "0x8f3c7a92b01e4d58a1c3e7f2b904d6a8e1b5c3a7f920d4e6c8a1b3e5f7a9c2d1",
     previousHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
     merkleRoot: "0x4e7a892b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f",
@@ -26,8 +26,8 @@ const BLOCKS_DATA = [
     colorHex: 0xa78bfa,
     position3D: { x: -28, y: 4, z: -2 },
     shape: "hologram_core",
-    summary: "Operating at the convergence of Artificial Intelligence, Web3 architectures, and physical asset infrastructure. Founder & CEO of MRIG Ecosystem (Rentro & GetNextIn) and Crypticard.",
-    technologies: ["AI/ML Systems", "Web3 Architectures", "Physical Asset Infrastructure", "Startup Strategy", "Distributed Systems"],
+    summary: "Built and shipped UNDICIDE (undicide.itsmayank.me), a digital books, poetry, literature, and academic publications marketplace with an integrated 3D page-turn reader, Cloudflare R2 watermarked PDF streaming, offline IndexedDB PWA vault, Turso full-text indexing, and Razorpay author royalty workflows. Also Founder & CEO of MRIG Ecosystem (Rentro & GetNextIn) and Crypticard.",
+    technologies: ["Next.js / Node.js", "Turso (LibSQL)", "Cloudflare R2", "Upstash Redis", "Razorpay", "PWA"],
     founderIdentity: {
       role: "Founder & Product Architect",
       focus: "AI, Web3, Physical Asset Infrastructure, Startups",
@@ -40,14 +40,14 @@ const BLOCKS_DATA = [
       devfolio: "https://devfolio.co/@Mayankyadav"
     },
     metrics: {
-      role: "Founder & CEO",
-      ventures: "MRIG & Crypticard",
+      role: "Creator & Founder",
+      ventures: "UNDICIDE, MRIG & Crypticard",
       community: "2,500+ Web3 Builders",
       accolades: "Unfold '23 Winner"
     },
     transactions: [
-      "Genesis digital identity and founder operating baseline initiated",
-      "Specialized in AI/ML & distributed system design",
+      "Shipped UNDICIDE (undicide.itsmayank.me) digital books & tactile reading platform",
+      "Specialized in AI/ML, digital commerce, & distributed system design",
       "Founded MRIG Ecosystem (Rentro & GetNextIn) & Crypticard"
     ],
     connections: ["BLOCK-001", "BLOCK-002", "BLOCK-004"],
@@ -63,8 +63,8 @@ const BLOCKS_DATA = [
     category: "Academic & Tech Foundation",
     type: "FOUNDATION",
     title: "AI & Computer Science Engineering",
-    subtitle: "B.Tech CSE AI/ML — UIT RGPV",
-    timestamp: "2021 — 2026",
+    subtitle: "B.Tech CSE AI/ML - UIT RGPV",
+    timestamp: "2021 - 2026",
     hash: "0x1a8f3c7e92b01d4a58a1c3e7f2b904d6a8e1b5c3a7f920d4e6c8a1b3e5f7a9c2",
     previousHash: "0x8f3c7a92b01e4d58a1c3e7f2b904d6a8e1b5c3a7f920d4e6c8a1b3e5f7a9c2d1",
     merkleRoot: "0x6f1c2d3e4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d",
@@ -75,7 +75,7 @@ const BLOCKS_DATA = [
     colorHex: 0x38bdf8,
     position3D: { x: -16, y: 20, z: -10 },
     shape: "crystal_cube",
-    summary: "B.Tech in Computer Science & Engineering with formal specialization in Artificial Intelligence & Machine Learning at UIT RGPV. IBM Certified Developer — Cognos 10 BI Data Warehouses.",
+    summary: "B.Tech in Computer Science & Engineering with formal specialization in Artificial Intelligence & Machine Learning at UIT RGPV. IBM Certified Developer: Cognos 10 BI Data Warehouses.",
     technologies: ["AI/ML Algorithms", "Neural Networks", "Data Structures & Algorithms", "Python", "Database Architecture"],
     metrics: {
       institution: "UIT RGPV (Bhopal, India)",
@@ -102,7 +102,7 @@ const BLOCKS_DATA = [
     type: "ECOSYSTEM",
     title: "Koii Network India Lead & Hackathon Bounty",
     subtitle: "2,500+ Community Builder & Unfold '23 Winner",
-    timestamp: "2023 — 2025",
+    timestamp: "2023 - 2025",
     hash: "0x5e7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a",
     previousHash: "0x1a8f3c7e92b01d4a58a1c3e7f2b904d6a8e1b5c3a7f920d4e6c8a1b3e5f7a9c2",
     merkleRoot: "0x2c4e6a8b0d1f3e5a7c9b1d3f5e7a9c1b3d5f7e9a1c3b5d7f9e1a3c5b7d9f1e3a",
@@ -116,7 +116,7 @@ const BLOCKS_DATA = [
     summary: "Led India Business Development for Koii Network, scaling an active 2,500+ developer and node operator community. Awarded official track bounty at Unfold '23 Hackathon. Conducted due diligence at Victus Global.",
     technologies: ["Compute Nodes", "Community Architecture", "Developer Relations", "Due Diligence", "Solidity"],
     metrics: {
-      role: "India Lead — BD (Koii)",
+      role: "India Lead - BD (Koii)",
       community: "2,500+ Members (Discord/X/TG)",
       hackathon: "Unfold '23 Bounty Winner",
       stage: "Ecosystem Leadership"
@@ -140,7 +140,7 @@ const BLOCKS_DATA = [
     type: "IDENTITY_PROTOCOL",
     title: "Crypticard: Self-Sovereign Identity",
     subtitle: "W3C DID & Verifiable Credentials",
-    timestamp: "2024 — 2026",
+    timestamp: "2024 - 2026",
     hash: "0x3a9f1b2c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a",
     previousHash: "0x5e7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a",
     merkleRoot: "0x9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
@@ -179,7 +179,7 @@ const BLOCKS_DATA = [
     type: "PARENT_ENTITY",
     title: "MRIG Ecosystem (Parent Entity)",
     subtitle: "Parent Company & Ecosystem Entity",
-    timestamp: "2026 — Present",
+    timestamp: "2026 - Present",
     hash: "0x9c3d5e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f1a3b5c7d",
     previousHash: "0x3a9f1b2c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a",
     merkleRoot: "0x1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d2c3b4a5f6e7d8c9b0a1f2e",
@@ -217,8 +217,8 @@ const BLOCKS_DATA = [
     category: "Physical Asset Marketplace",
     type: "PRODUCT_MARKETPLACE",
     title: "Rentro by MRIG: Physical Asset Marketplace",
-    subtitle: "Product under MRIG — 'Rent Anything. Earn Anytime'",
-    timestamp: "2026 — Present",
+    subtitle: "Product under MRIG | 'Rent Anything. Earn Anytime'",
+    timestamp: "2026 - Present",
     hash: "0x2e4f6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f8a0c2e4f",
     previousHash: "0x9c3d5e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f1a3b5c7d",
     merkleRoot: "0x7a9c1e3f5b7d9f1a3c5e7a9c1e3f5b7d9f1a3c5e7a9c1e3f5b7d9f1a3c5e7a9c",
@@ -235,7 +235,7 @@ const BLOCKS_DATA = [
     metrics: {
       role: "Founder & CEO",
       unitEconomics: "21.4% Net CM1 per 3-Day Commercial Booking",
-      corridor: "Indore — Bhopal — Ujjain Commercial Corridor",
+      corridor: "Indore - Bhopal - Ujjain Commercial Corridor",
       primaryUrl: "https://rentro.mrig.tech",
       stage: "MVP Production Staging"
     },
@@ -261,7 +261,7 @@ const BLOCKS_DATA = [
     type: "AI_PLATFORM",
     title: "GetNextIn: AI Career & Skill Engine",
     subtitle: "AI Platform under MRIG",
-    timestamp: "2026 — Present",
+    timestamp: "2026 - Present",
     hash: "0x4b6d8f0a2c4e6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f",
     previousHash: "0x9c3d5e7f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f1a3b5c7d",
     merkleRoot: "0x5c7e9a1b3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a",
@@ -302,7 +302,7 @@ const BLOCKS_DATA = [
     type: "PROTOCOL_ACTIVE",
     title: "SVG AegisVault: ERC-4337 Smart Account",
     subtitle: "Passkey WebAuthn Hybrid Smart Account",
-    timestamp: "2024 — 2025",
+    timestamp: "2024 - 2025",
     hash: "0x7b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c3d5f7a9b1c",
     previousHash: "0x2e4f6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f8a0c2e4f6a8c0e2b4d6f8a0c2e4f",
     merkleRoot: "0x8e1b3c5d7f9a1c3b5d7f9a1c3b5d7f9a1c3b5d7f9a1c3b5d7f9a1c3b5d7f9a1c",
@@ -339,7 +339,7 @@ const BLOCKS_DATA = [
     name: "Active Head",
     category: "Living System & Frontier",
     type: "FOUNDER_HEAD",
-    title: "Mayank Yadav — Active Founder State",
+    title: "Mayank Yadav | Active Founder State",
     subtitle: "Real-Time Founder Operating System",
     timestamp: "Real-Time / 2026",
     hash: "0x7f4e92a10c85b63d7e12f4890a3c572b89d41e6c38290fa5b4c192e873d61a4f",
@@ -356,14 +356,14 @@ const BLOCKS_DATA = [
     technologies: ["AI Systems", "Physical Asset Marketplaces", "ERC-4337", "Distributed Ledgers"],
     metrics: {
       status: "Actively Building",
-      primaryFocus: "MRIG (Rentro & GetNextIn)",
+      primaryFocus: "UNDICIDE & MRIG Ecosystem",
       location: "Bhopal, MP, India",
       stage: "Founder Operating State"
     },
     transactions: [
+      "Operating UNDICIDE live digital books marketplace & tactile reading vault",
       "Staging Rentro commercial fleet MVP corridor and GetNextIn screening engines",
-      "Synthesizing next-gen Web3 & AI architectural frameworks",
-      "Open to strategic founder collaborations & early seed discussions"
+      "Open to strategic founder collaborations & technical engineering dialogues"
     ],
     connections: ["BLOCK-007"],
     links: {

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * ADMIN RESUME CONTROLLER — Mayank Yadav Founder Digital HQ
+ * ADMIN RESUME CONTROLLER | Mayank Yadav Founder Digital HQ
  * Superuser Authorization & Dynamic Resume Lifecycle Management
  * ============================================================================
  */
@@ -67,7 +67,7 @@
   }
 
   function formatDate(isoStr) {
-    if (!isoStr) return '—';
+    if (!isoStr) return '-';
     try {
       const d = new Date(isoStr);
       return d.toLocaleDateString('en-US', {
@@ -319,11 +319,11 @@
 
       // Update Active Card
       if (active) {
-        activeFilename.textContent = active.filename || '—';
+        activeFilename.textContent = active.filename || '-';
         activeSize.textContent = formatBytes(active.size);
         activeUpdated.textContent = formatDate(active.uploadedAt);
         activeVersion.textContent = `v${active.versionNumber || 1}`;
-        activeChecksum.textContent = active.sha256 || '—';
+        activeChecksum.textContent = active.sha256 || '-';
       } else {
         activeFilename.textContent = 'No active resume';
       }
@@ -361,7 +361,7 @@
         ? `<span class="active-badge"><span class="active-pulse-dot"></span> ACTIVE</span>`
         : `<span style="color: var(--text-muted); font-size: 0.75rem; font-family: var(--font-mono);">ARCHIVED</span>`;
 
-      const checksumShort = ver.sha256 ? `${ver.sha256.slice(0, 10)}...${ver.sha256.slice(-6)}` : '—';
+      const checksumShort = ver.sha256 ? `${ver.sha256.slice(0, 10)}...${ver.sha256.slice(-6)}` : '-';
 
       rowsHtml += `
         <tr>

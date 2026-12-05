@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROFILE DATA MODULE — Mayank Yadav Founder Digital HQ
+ * PROFILE DATA MODULE | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 const PROFILE_DATA = {
@@ -11,14 +11,14 @@ const PROFILE_DATA = {
     domain: "itsmayank.me",
     avatar: null,
     title: "Technology Founder & Product Architect",
-    tagline: "Building at the intersection of AI, Web3 & Physical Asset Infrastructure",
-    subtitle: "Founder & CEO at MRIG Ecosystem (Rentro & GetNextIn) & Crypticard. Turning frontier technologies into scalable real-world operating systems.",
+    tagline: "Building UNDICIDE, AI Systems, Web3 Protocols & Digital Commerce",
+    subtitle: "Creator of UNDICIDE (undicide.itsmayank.me) and Founder & CEO at MRIG Ecosystem (Rentro & GetNextIn) and Crypticard. Turning frontier technologies into real-world operating systems.",
     location: "Bhopal, Madhya Pradesh, India",
     status: {
-      text: "Building MRIG (Rentro & GetNextIn) & Exploring Frontier Web3",
+      text: "Live: UNDICIDE · Building MRIG (Rentro & GetNextIn)",
       active: true,
-      venture: "MRIG Ecosystem",
-      subVentures: ["Rentro (Physical Asset Marketplace)", "GetNextIn (AI Career Platform)"],
+      venture: "UNDICIDE & MRIG Ecosystem",
+      subVentures: ["UNDICIDE (Digital Books & Tactile Reading)", "Rentro (Physical Asset Marketplace)", "GetNextIn (AI Career Platform)"],
       mode: "Active Founder & Builder"
     },
     web3: {
@@ -33,7 +33,7 @@ const PROFILE_DATA = {
       devfolio: "https://devfolio.co/@Mayankyadav"
     },
     metrics: [
-      { label: "Active Ventures", value: "2", sub: "MRIG & Crypticard" },
+      { label: "Live Flagship", value: "UNDICIDE", sub: "undicide.itsmayank.me" },
       { label: "Web3 Community Built", value: "2,500+", sub: "Discord, X & Telegram" },
       { label: "Hackathon Bounties", value: "Unfold '23", sub: "Top Technical Track" },
       { label: "Engineering Spec", value: "AI & ML", sub: "B.Tech CSE UIT RGPV" }
@@ -42,9 +42,9 @@ const PROFILE_DATA = {
   bio: {
     lead: "Mayank Yadav is a technology founder and computer science engineer dedicated to architecting systems that unlock economic utility through emerging technology.",
     story: [
-      "Operating at the convergence of Artificial Intelligence, Machine Learning, and Web3 architectures, Mayank designs products that bridge digital infrastructure with physical economies.",
-      "As Founder & CEO of MRIG, he is pioneering the physical asset marketplace model with Rentro (unlocking underutilized physical assets, rentro.mrig.tech) and GetNextIn (AI-driven recruitment and skill verification ecosystem, getnextin.mrig.tech).",
-      "Previously, Mayank founded Crypticard (decentralized digital identity), led India Business Development for Koii Network scaling user adoption, and researched tokenomics and due diligence with Victus Global."
+      "Operating at the convergence of Artificial Intelligence, digital publishing commerce, and Web3 architectures, Mayank designs products that bridge software infrastructure with everyday utility.",
+      "He created and shipped UNDICIDE (undicide.itsmayank.me), a live digital books, poetry, literature, and academic publications marketplace with an integrated 3D page-turn reader, anti-piracy Cloudflare R2 PDF streaming, offline IndexedDB PWA reading vault, Turso full-text indexing, and Razorpay author royalty workflows.",
+      "As Founder & CEO of MRIG, he also leads Rentro (physical asset marketplace, rentro.mrig.tech) and GetNextIn (AI-driven recruitment and skill verification ecosystem, getnextin.mrig.tech), alongside prior work founding Crypticard and leading India Business Development for Koii Network."
     ],
     principles: [
       {
@@ -66,10 +66,10 @@ const PROFILE_DATA = {
     ]
   },
   education: {
-    degree: "Bachelor of Technology — Computer Science & Engineering",
+    degree: "Bachelor of Technology - Computer Science & Engineering",
     specialization: "Artificial Intelligence & Machine Learning",
     institution: "University Institute of Technology, RGPV (Bhopal, India)",
-    period: "2021 — 2026",
+    period: "2021 - 2026",
     cgpa: "6.69 / 10",
     coursework: [
       "Artificial Intelligence",
@@ -83,7 +83,7 @@ const PROFILE_DATA = {
   },
   certifications: [
     {
-      title: "IBM Certified Developer — Cognos 10 BI Data Warehouses",
+      title: "IBM Certified Developer - Cognos 10 BI Data Warehouses",
       issuer: "Cognitive Class / IBM",
       date: "January 2024",
       skills: ["Data Warehousing", "Business Intelligence", "Analytics Architecture"]

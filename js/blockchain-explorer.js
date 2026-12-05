@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLOCKCHAIN LIVING LEDGER ENGINE — Mayank Yadav Founder Digital HQ
+ * BLOCKCHAIN LIVING LEDGER ENGINE | Mayank Yadav Founder Digital HQ
  * Concept: GENESIS BLOCK -> BLOCK 001 -> BLOCK 002 -> BLOCK 003 -> CURRENT HEAD
  * ============================================================================
  */
@@ -36,7 +36,12 @@
               <span class="pulse-dot" style="background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);"></span>
               <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--text-primary);" id="inspector-modal-title">CRYPTOGRAPHIC BLOCK INSPECTOR</span>
             </div>
-            <button id="inspector-close-btn" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.25rem;">&times;</button>
+            <button type="button" id="inspector-close-btn" aria-label="Close Block Inspector" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-default); border-radius: 6px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary); cursor: pointer;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
           </div>
           <div class="inspector-body" id="inspector-modal-body"></div>
         </div>
@@ -52,6 +57,12 @@
 
       inspectorOverlay.addEventListener('click', (e) => {
         if (e.target === inspectorOverlay) inspectorOverlay.classList.remove('active');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && inspectorOverlay.classList.contains('active')) {
+          inspectorOverlay.classList.remove('active');
+        }
       });
     }
 

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CASE STUDY CONTROLLER & TOC ENGINE — Mayank Yadav Founder Digital HQ
+ * CASE STUDY CONTROLLER & TOC ENGINE | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 (function () {

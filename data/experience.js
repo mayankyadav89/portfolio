@@ -1,18 +1,45 @@
 /**
  * ============================================================================
- * EXPERIENCE DATA MODULE — Mayank Yadav Founder Digital HQ
+ * EXPERIENCE DATA MODULE | Mayank Yadav Founder Digital HQ
  * Verified Leadership, Venture Building & Professional Roles
  * ============================================================================
  */
 const EXPERIENCE_DATA = [
   {
-    id: "mrig-core",
+    id: "undicide-product",
     index: "01",
+    role: "Creator & Full-Stack Product Architect",
+    organization: "UNDICIDE",
+    entityType: "Live Production Platform",
+    domain: "undicide.itsmayank.me",
+    period: "2026 - Present",
+    location: "Live Global Release",
+    badge: "Live Flagship",
+    badgeType: "amber",
+    icon: "assets/undicide-icon.png",
+    accentColor: "#d4af37",
+    headline: "Built and shipped a digital books, poetry, literature, and academic publications marketplace with an integrated tactile reading engine.",
+    summary: "UNDICIDE pairs curated independent and academic publishing commerce with a native browser reading workspace built on Cloudflare R2, Turso (LibSQL), Upstash Redis, Razorpay, and offline PWA persistence.",
+    dimensions: ["Marketplace Architecture", "Tactile 3D Reader", "Cloudflare R2 & PWA", "Turso Full-Text Search", "Razorpay Commerce"],
+    highlights: [
+      "Engineered a tactile 3D page-turn book reader with 4 editorial themes (Warm Paper, Crisp Editorial, Sepia Archival, OLED Midnight), 2-page desktop spread, lifetime page-pinned sticky notes, and a studio-grade audiobook/TTS bar.",
+      "Implemented anti-piracy watermarked PDF streaming from Cloudflare R2 alongside an offline PWA reading vault powered by IndexedDB and Service Workers.",
+      "Built automated PDF text extraction and full-text search indexing backed by Turso (LibSQL) cloud database with Upstash Redis caching and rate controls.",
+      "Shipped multi-book cart, Razorpay checkout with cryptographic webhook verification, automated Resend PDF invoice emails, author submissions, dynamic royalty ledger, and verified author badge workflows."
+    ],
+    links: [
+      { label: "Visit undicide.itsmayank.me", url: "https://undicide.itsmayank.me", internal: false },
+      { label: "Read UNDICIDE Case Study", url: "projects/undicide.html", internal: true }
+    ]
+  },
+  {
+    id: "mrig-core",
+    index: "02",
     role: "Founder & Chief Executive Officer",
     organization: "MRIG Ecosystem",
     entityType: "Parent Venture Ecosystem",
     domain: "mrig.tech",
-    period: "2026 — Present",
+    period: "2026 - Present",
     location: "Bhopal, India & Global",
     badge: "Parent Ecosystem Core",
     badgeType: "violet",
@@ -29,18 +56,18 @@ const EXPERIENCE_DATA = [
     ],
     links: [
       { label: "MRIG Architecture Case Study", url: "projects/mrig.html", internal: true },
-      { label: "Rentro Portal (rentro.mrig.tech) ↗", url: "https://rentro.mrig.tech", internal: false },
-      { label: "GetNextIn Portal (getnextin.mrig.tech) ↗", url: "https://getnextin.mrig.tech", internal: false }
+      { label: "Rentro Portal (rentro.mrig.tech)", url: "https://rentro.mrig.tech", internal: false },
+      { label: "GetNextIn Portal (getnextin.mrig.tech)", url: "https://getnextin.mrig.tech", internal: false }
     ]
   },
   {
     id: "getnextin-product",
-    index: "02",
+    index: "03",
     role: "Founder & Product Architect",
     organization: "GetNextIn",
     parentEntity: "Product under MRIG",
     domain: "getnextin.mrig.tech",
-    period: "2026 — Present",
+    period: "2026 - Present",
     location: "Bhopal, India & Remote",
     badge: "AI Career Platform",
     badgeType: "cyan",
@@ -56,18 +83,18 @@ const EXPERIENCE_DATA = [
       "Leading customer discovery with technical recruiters, engineering leaders, and software candidates."
     ],
     links: [
-      { label: "Visit getnextin.mrig.tech ↗", url: "https://getnextin.mrig.tech", internal: false },
+      { label: "Visit getnextin.mrig.tech", url: "https://getnextin.mrig.tech", internal: false },
       { label: "Architecture Case Study", url: "projects/mrig.html", internal: true }
     ]
   },
   {
     id: "rentro-product",
-    index: "03",
+    index: "04",
     role: "Founder & Product Architect",
     organization: "Rentro",
     parentEntity: "Product under MRIG",
     domain: "rentro.mrig.tech",
-    period: "2026 — Present",
+    period: "2026 - Present",
     location: "Bhopal, India & Regional Corridors",
     badge: "Asset Marketplace",
     badgeType: "amber",
@@ -83,25 +110,25 @@ const EXPERIENCE_DATA = [
       "Modeled marketplace unit economics targeting sustainable operator take-rates and split escrow settlements."
     ],
     links: [
-      { label: "Visit rentro.mrig.tech ↗", url: "https://rentro.mrig.tech", internal: false },
+      { label: "Visit rentro.mrig.tech", url: "https://rentro.mrig.tech", internal: false },
       { label: "Ecosystem Case Study", url: "projects/mrig.html", internal: true }
     ]
   },
   {
     id: "crypticard-core",
-    index: "04",
+    index: "05",
     role: "Founder & CEO",
     organization: "Crypticard",
     entityType: "Web3 Startup / Protocol",
     domain: "crypticard.tech",
-    period: "2024 — 2026",
+    period: "2024 - 2026",
     location: "Hybrid / Remote",
     badge: "Web3 Protocol",
     badgeType: "emerald",
     icon: "assets/crypticard-icon.png",
     accentColor: "#10b981",
     headline: "Pioneering self-sovereign cryptographic digital identity, verifiable credentials, and privacy-preserving reputation.",
-    summary: "Crypticard researched and architected a decentralized identity protocol enabling users to own their cross-chain credentials, KYC attestations, and verifiable reputation metrics without centralized custodian lock-in. Tagline: 'SPEND • EARN • OWN'.",
+    summary: "Crypticard researched and architected a decentralized identity protocol enabling users to own their cross-chain credentials, KYC attestations, and verifiable reputation metrics without centralized custodian lock-in. Tagline: 'SPEND, EARN, OWN'.",
     dimensions: ["Decentralized Identity", "Verifiable Credentials", "Zero-Knowledge Proofs", "Tokenomics", "Multi-Chain EVM/Solana"],
     highlights: [
       "Formulated core DID architecture, selective disclosure ZK schemas, and multi-chain identity anchoring.",
@@ -110,17 +137,17 @@ const EXPERIENCE_DATA = [
       "Spearheaded technical architecture presentations and early ecosystem alignment discussions."
     ],
     links: [
-      { label: "Crypticard Protocol Case Study ↗", url: "projects/crypticard.html", internal: true }
+      { label: "Crypticard Protocol Case Study", url: "projects/crypticard.html", internal: true }
     ]
   },
   {
     id: "koii-leadership",
-    index: "05",
+    index: "06",
     role: "India Lead, Business Development",
     organization: "Koii Network",
     entityType: "Decentralized Compute Protocol",
     domain: "koii.network",
-    period: "2024 — 2025",
+    period: "2024 - 2025",
     location: "Remote / Global",
     badge: "Ecosystem Leadership",
     badgeType: "cyan",
@@ -136,17 +163,17 @@ const EXPERIENCE_DATA = [
       "Organized and technically facilitated hackathon tracks, builder workshops, and node onboarding sessions."
     ],
     links: [
-      { label: "Visit koii.network ↗", url: "https://koii.network", internal: false }
+      { label: "Visit koii.network", url: "https://koii.network", internal: false }
     ]
   },
   {
     id: "victus-research",
-    index: "06",
+    index: "07",
     role: "Business Development & Research Analyst",
     organization: "Victus Global",
     entityType: "Web3 Venture & Advisory",
     domain: "victusglobal.com",
-    period: "2024 / 2025",
+    period: "2024 - 2025",
     location: "Remote",
     badge: "Venture Analytics",
     badgeType: "emerald",
@@ -161,7 +188,7 @@ const EXPERIENCE_DATA = [
       "Supported ecosystem outreach and partnership research across global Web3 accelerators."
     ],
     links: [
-      { label: "Visit victusglobal.com ↗", url: "https://victusglobal.com", internal: false }
+      { label: "Visit victusglobal.com", url: "https://victusglobal.com", internal: false }
     ]
   }
 ];
@@ -179,7 +206,7 @@ const COMMUNITY_DATA = [
     id: "dgi",
     name: "Decentralized Guild India",
     role: "Core Member & Ecosystem Contributor",
-    period: "2024 — 2025",
+    period: "2024 - 2025",
     badge: "Builder Guild",
     desc: "Active contributor driving grassroots Web3 developer adoption, mentoring engineers transitioning to decentralized systems, and organizing technical community meetups."
   },
@@ -187,7 +214,7 @@ const COMMUNITY_DATA = [
     id: "hackathons-global",
     name: "ETHGlobal, IBW & Web3 Summits",
     role: "Technical Facilitator & Ecosystem Contributor",
-    period: "2024 — 2025",
+    period: "2024 - 2025",
     badge: "Global Summits",
     desc: "Facilitated participant technical onboarding, track navigation, and ecosystem networking at premier international blockchain hackathons including ETHGlobal and India Blockchain Week."
   }

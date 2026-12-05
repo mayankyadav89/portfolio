@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * TERMINAL & CLI STYLES — Mayank Yadav Founder Digital HQ
+ * TERMINAL & CLI STYLES | Mayank Yadav Founder Digital HQ
  * Embedded Terminal & Global Overlay Hacker Shell (` or ~)
  * ============================================================================
  */
@@ -175,6 +175,25 @@
   gap: 7px;
 }
 
+.cli-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, #b4b4bf);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.cli-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
 .cli-dot {
   width: 11px;
   height: 11px;
@@ -183,12 +202,7 @@
   cursor: default;
 }
 
-.cli-dot.red {
-  background: #ff5f56;
-  cursor: pointer;
-  transition: filter 0.2s ease;
-}
-.cli-dot.red:hover { filter: brightness(1.2); }
+.cli-dot.red { background: #ff5f56; }
 .cli-dot.yellow { background: #ffbd2e; }
 .cli-dot.green { background: #27c93f; }
 

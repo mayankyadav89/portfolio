@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * INTERACTIVE BEHAVIORS & UI COORDINATOR — Mayank Yadav Founder Digital HQ
+ * INTERACTIVE BEHAVIORS & UI COORDINATOR | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 document.addEventListener('DOMContentLoaded', () => {

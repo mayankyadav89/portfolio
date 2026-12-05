@@ -1,17 +1,7 @@
 /**
  * ============================================================================
- * ANIMATIONS & INTERACTION ENGINE — Mayank Yadav Founder Digital HQ
- * High-performance 2D-first, motion-rich, Web3-native interactive physics
- *
- * Features:
- *  1. Multi-Layer Context-Aware Custom Cursor with Magnetic Physics
- *  2. Interactive Hero Typography with Magnetic Displacement & Specular Sheen
- *  3. Procedural 3D Cryptographic Identity Glyph (HTML5 Canvas 3D Projection)
- *  4. Coherent Card 3D Tilt & Mouse Spotlight Sheen
- *  5. Web Audio API Tactile Sound Synthesizer
- *  6. 6 Meaningful Easter Eggs (Konami Code, 5-Click Logo, Console Art, etc.)
- *  7. Scroll Progress Bar & Active Section Waypoint Tracker
- *  8. Mobile Touch Physics & Battery-Friendly Lifecycle Observers
+ * ANIMATIONS & INTERACTION ENGINE | Mayank Yadav Founder Digital HQ
+ * High-performance 2D-first interactive physics
  * ============================================================================
  */
 
@@ -69,7 +59,7 @@
         osc.stop(now + 0.04);
       }
     } catch (e) {
-      // Audio autoplay policy or unavailable — silent fallback
+      // Audio autoplay policy or unavailable - silent fallback
     }
   }
 
@@ -90,7 +80,6 @@
     if (isFinePointer && !prefersReducedMotion) {
       initCustomCursor();
       initCardTiltAndSpotlight();
-      initAmbientOrbsParallax();
     }
 
     initSocialTooltips();
@@ -221,38 +210,38 @@
 
       // 1. 3D Canvas
       if (target.closest('#identity-glyph-canvas, .identity-glyph-canvas')) {
-        setCursorContext('cursor-hover-canvas', 'ROTATE ⟳');
+        setCursorContext('cursor-hover-canvas', 'ROTATE');
         return;
       }
 
       // 2. Terminal / Cmd palette trigger
       if (target.closest('.cmd-palette-btn, #terminal-trigger, .founder-terminal-trigger')) {
-        setCursorContext('cursor-hover-terminal', 'TERMINAL ⌘K', target.closest('button, a'));
+        setCursorContext('cursor-hover-terminal', 'CMD+K', target.closest('button, a'));
         return;
       }
 
       // 3. Copyable Elements
       if (target.closest('[data-copy-val], .conn-copy-btn, .conn-inline-copy-btn, .contact-copy-btn, .copy-btn')) {
-        setCursorContext('cursor-hover-copy', 'COPY ❐', target.closest('.btn, button'));
+        setCursorContext('cursor-hover-copy', 'COPY', target.closest('.btn, button'));
         return;
       }
 
-      // 4. External Portal links (MRIG / Rentro / GetNextIn / Koii / GitHub)
+      // 4. External Portal links (UNDICIDE / MRIG / Rentro / GetNextIn / Koii / GitHub)
       const extLink = target.closest('a[target="_blank"], a[href^="http"]');
       if (extLink) {
         const href = extLink.getAttribute('href') || '';
-        if (href.includes('rentro.mrig.tech') || href.includes('getnextin.mrig.tech') || href.includes('mrig.tech')) {
-          setCursorContext('cursor-hover-portal', 'PORTAL ↗', extLink);
+        if (href.includes('undicide.itsmayank.me') || href.includes('rentro.mrig.tech') || href.includes('getnextin.mrig.tech') || href.includes('mrig.tech')) {
+          setCursorContext('cursor-hover-portal', 'PORTAL', extLink);
         } else {
-          setCursorContext('cursor-hover-link', 'OPEN ↗', extLink);
+          setCursorContext('cursor-hover-link', 'OPEN', extLink);
         }
         return;
       }
 
       // 5. Project Showcase & Archive Cards
-      const projectCard = target.closest('.product-showcase-card, .archive-project-card, .hat-product-card');
+      const projectCard = target.closest('.product-showcase-card, .archive-project-card, .hat-product-card, .hat-flagship-card');
       if (projectCard) {
-        setCursorContext('cursor-hover-project', 'EXPLORE →', null);
+        setCursorContext('cursor-hover-project', 'EXPLORE', null);
         return;
       }
 
@@ -495,7 +484,7 @@
         const glyphWrapper = document.createElement('div');
         glyphWrapper.id = 'identity-glyph-container';
         glyphWrapper.className = 'identity-glyph-container';
-        glyphWrapper.setAttribute('title', 'Mayank Yadav 3D Identity Matrix — Drag to Rotate');
+        glyphWrapper.setAttribute('title', 'Mayank Yadav 3D Identity Matrix: Drag to Rotate');
         hatHeader.appendChild(glyphWrapper);
         mount = glyphWrapper;
       }
@@ -716,7 +705,7 @@
   }
 
   /* ==========================================================================
-     5. 3D CARD TILT & MOUSE SPOTLIGHT SHEEN (Desktop Only)
+     5. SUBTLE MOUSE SPOTLIGHT SHEEN (Desktop Only, Restrained)
      ========================================================================== */
   function initCardTiltAndSpotlight() {
     const cards = document.querySelectorAll(
@@ -730,44 +719,19 @@
         bounds = card.getBoundingClientRect();
       }
 
-      card.addEventListener('mouseenter', () => {
-        updateBounds();
-      });
+      card.addEventListener('mouseenter', updateBounds);
 
       card.addEventListener('mousemove', (e) => {
         if (!bounds) updateBounds();
-
         const mouseX = e.clientX - bounds.left;
         const mouseY = e.clientY - bounds.top;
-
         card.style.setProperty('--mouse-x', `${mouseX}px`);
         card.style.setProperty('--mouse-y', `${mouseY}px`);
-
-        const centerX = bounds.width / 2;
-        const centerY = bounds.height / 2;
-
-        const percentX = (mouseX - centerX) / centerX;
-        const percentY = (mouseY - centerY) / centerY;
-
-        const maxTilt = card.classList.contains('hero-architecture-terminal') ? 2.5 : 4.0;
-        const tiltX = -percentY * maxTilt;
-        const tiltY = percentX * maxTilt;
-
-        card.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateZ(4px)`;
-
-        // Special GetNextIn neon icon parallax tilt
-        const neonIcon = card.querySelector('.product-visual-app-icon, .getnextin-icon-glow');
-        if (neonIcon) {
-          neonIcon.style.transform = `translate3d(${(percentX * 10).toFixed(1)}px, ${(percentY * 10).toFixed(1)}px, 16px) scale(1.05)`;
-        }
       });
 
       card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
         card.style.setProperty('--mouse-x', '-999px');
         card.style.setProperty('--mouse-y', '-999px');
-        const neonIcon = card.querySelector('.product-visual-app-icon, .getnextin-icon-glow');
-        if (neonIcon) neonIcon.style.transform = '';
         bounds = null;
       });
     });
@@ -824,25 +788,8 @@
   }
 
   /* ==========================================================================
-     9. AMBIENT ORBS PARALLAX
+     9. AMBIENT PARALLAX (Disabled for zero decorative radial blobs)
      ========================================================================== */
-  function initAmbientOrbsParallax() {
-    const heroBg = document.querySelector('.hero-bg') || document.querySelector('.editorial-hero');
-    if (!heroBg) return;
-
-    const orbs = document.querySelectorAll('.ambient-glow, .floating-orb');
-    if (orbs.length === 0) return;
-
-    window.addEventListener('mousemove', (e) => {
-      const normX = (e.clientX / window.innerWidth) - 0.5;
-      const normY = (e.clientY / window.innerHeight) - 0.5;
-
-      orbs.forEach((orb, idx) => {
-        const factor = (idx + 1) * 18;
-        orb.style.transform = `translate(${normX * factor}px, ${normY * factor}px)`;
-      });
-    });
-  }
 
   /* ==========================================================================
      10. STAT COUNTERS ANIMATION
@@ -868,7 +815,7 @@
             }
 
             let startTime = null;
-            const duration = 1200;
+            const duration = 650;
 
             function countUp(timestamp) {
               if (!startTime) startTime = timestamp;
@@ -876,7 +823,7 @@
               const ease = 1 - Math.pow(1 - progress, 3);
               const current = Math.floor(ease * targetVal);
 
-              el.textContent = current.toLocaleString() + (progress >= 1 ? suffix : '');
+              el.textContent = current.toLocaleString() + suffix;
 
               if (progress < 1) {
                 requestAnimationFrame(countUp);
@@ -917,7 +864,7 @@
      12. 6 MEANINGFUL EASTER EGGS SUITE
      ========================================================================== */
   function initEasterEggsSuite() {
-    // 1. Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A
+    // 1. Konami Code: Up Up Down Down Left Right Left Right B A
     const konamiSequence = [
       'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
       'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
@@ -948,7 +895,7 @@
         beam.innerHTML = `
           <div class="konami-beam-inner">
             <div class="konami-beam-glitch">[FOUNDER MATRIX UNLOCKED: LEVEL 99 SYSTEM ARCHITECT]</div>
-            <div class="konami-beam-sub">SYS_STATE: ALL REPOSITORIES VERIFIED &middot; MRIG / RENTRO / GETNEXTIN / CRYPTICARD</div>
+            <div class="konami-beam-sub">SYS_STATE: VERIFIED &middot; UNDICIDE / MRIG / RENTRO / GETNEXTIN / CRYPTICARD</div>
           </div>
         `;
         document.body.appendChild(beam);
@@ -972,7 +919,7 @@
           clickCount = 0;
           playTactileChime('unlock');
           logoEl.classList.add('brand-surge-spin');
-          showToast('⚡ SYSTEM INTEGRITY 100% — BUILT BY MAYANK YADAV');
+          showToast('SYSTEM INTEGRITY 100% | BUILT BY MAYANK YADAV');
           setTimeout(() => logoEl.classList.remove('brand-surge-spin'), 1200);
         } else {
           resetTimer = setTimeout(() => { clickCount = 0; }, 1500);
@@ -987,7 +934,7 @@
         playTactileChime('copy');
         const val = copyBtn.getAttribute('data-copy-val');
         if (val) {
-          showToast(`Copied to clipboard: ${val.length > 28 ? val.substring(0, 26) + '…' : val} ✓`);
+          showToast(`Copied to clipboard: ${val.length > 28 ? val.substring(0, 26) + '...' : val}`);
         }
       }
     });
@@ -1033,6 +980,7 @@
 
     console.log(
       '%c MAYANK YADAV // FOUNDER & PRODUCT ARCHITECT %c\n\n' +
+      '  Live Flagship    : UNDICIDE (undicide.itsmayank.me)\n' +
       '  Parent Ecosystem : MRIG (rentro.mrig.tech & getnextin.mrig.tech)\n' +
       '  Identity Protocol: Crypticard (crypticard.tech)\n' +
       '  Smart Accounts   : SVG AegisVault (ERC-4337 + WebAuthn Passkeys)\n' +
@@ -1041,7 +989,7 @@
       '  Solana Address   : EjpYgeXXXnnpcwSq82qFDJneVY1U5zPW9L1kyDKbtpbX\n' +
       '  Official Inbox   : hello@itsmayank.me\n' +
       '  CLI Shortcut     : Press ` or ~ (backtick/tilde) to open Hacker Terminal\n' +
-      '  Command Palette  : Press ⌘K or Ctrl+K\n',
+      '  Command Palette  : Press Cmd+K or Ctrl+K\n',
       stylesTitle,
       stylesBody
     );

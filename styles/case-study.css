@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- * CASE STUDY ARCHITECTURE STYLES — Mayank Yadav Founder Digital HQ
+ * CASE STUDY ARCHITECTURE STYLES | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 .case-study-hero {
-  padding: 8rem 0 4.5rem;
+  padding: 7.5rem 0 4rem;
   position: relative;
   border-bottom: 1px solid var(--border-default);
-  background: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.08), transparent 70%);
+  background: var(--bg-base);
 }
 
 .cs-meta-bar {
@@ -180,10 +180,14 @@
 }
 
 .cs-section li::before {
-  content: '▸';
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--accent-violet);
+  left: 0.15rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--accent-violet);
 }
 
 /* Technical Architecture Box / Workflow Diagrams */
@@ -249,9 +253,8 @@
 /* Callout Box */
 .cs-callout {
   background: rgba(167, 139, 250, 0.06);
-  border: 1px solid rgba(167, 139, 250, 0.2);
-  border-left: 3px solid var(--accent-violet);
-  border-radius: var(--radius-sm);
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  border-radius: var(--radius-md);
   padding: 1.35rem 1.5rem;
   margin: 1.75rem 0;
 }

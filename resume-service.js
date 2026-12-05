@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * RESUME MANAGEMENT SERVICE — Mayank Yadav Founder Digital HQ
+ * RESUME MANAGEMENT SERVICE | Mayank Yadav Founder Digital HQ
  * Single-Superuser Secure Resume Management & Dynamic File Delivery Engine
  * ============================================================================
  */

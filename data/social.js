@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CONNECTIONS & SOCIAL DATA MODULE — Mayank Yadav Founder Digital HQ
+ * CONNECTIONS & SOCIAL DATA MODULE | Mayank Yadav Founder Digital HQ
  * Verified Multi-Ecosystem Digital Identity & Network Directory
  * ============================================================================
  */

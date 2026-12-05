@@ -246,7 +246,11 @@
     <!-- ===== 1. UNAUTHENTICATED LOGIN VIEW ===== -->
     <div id="login-section" class="login-box" style="display: none;">
       <div style="text-align: center; margin-bottom: 2rem;">
-        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+        <div style="width: 48px; height: 48px; margin: 0 auto 0.75rem; border-radius: 12px; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.3); display: flex; align-items: center; justify-content: center; color: var(--accent-violet);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
         <h1 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.35rem;">Superuser Authentication</h1>
         <p style="color: var(--text-muted); font-size: 0.82rem;">Restricted management area for site owner.</p>
       </div>
@@ -285,19 +289,19 @@
             </div>
             <div class="metadata-item">
               <span class="metadata-label">File Size:</span>
-              <span class="metadata-value" id="active-size">&mdash;</span>
+              <span class="metadata-value" id="active-size">-</span>
             </div>
             <div class="metadata-item">
               <span class="metadata-label">Last Updated:</span>
-              <span class="metadata-value" id="active-updated">&mdash;</span>
+              <span class="metadata-value" id="active-updated">-</span>
             </div>
             <div class="metadata-item">
               <span class="metadata-label">Version Number:</span>
-              <span class="metadata-value" id="active-version">&mdash;</span>
+              <span class="metadata-value" id="active-version">-</span>
             </div>
             <div class="metadata-item" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
               <span class="metadata-label">SHA-256 Checksum:</span>
-              <span class="metadata-value" id="active-checksum" style="font-size: 0.72rem; color: var(--accent-cyan);">&mdash;</span>
+              <span class="metadata-value" id="active-checksum" style="font-size: 0.72rem; color: var(--accent-cyan);">-</span>
             </div>
           </div>
 
@@ -322,7 +326,14 @@
           <form id="resume-upload-form">
             <div class="dropzone-area" id="pdf-dropzone">
               <input type="file" id="pdf-file-input" accept=".pdf,application/pdf" style="display: none;">
-              <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📄</div>
+              <div style="width: 48px; height: 48px; margin: 0 auto 0.75rem; border-radius: 12px; background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.28); display: flex; align-items: center; justify-content: center; color: var(--accent-violet);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
               <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem;" id="dropzone-label">
                 Drag &amp; drop new PDF resume here, or <span style="color: var(--accent-violet); text-decoration: underline;">browse</span>
               </div>

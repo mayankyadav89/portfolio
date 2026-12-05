@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * CORE CONTROLLER & COMMAND PALETTE (Cmd+K) — Mayank Yadav Founder Digital HQ
+ * CORE CONTROLLER & COMMAND PALETTE (Cmd+K) | Mayank Yadav Founder Digital HQ
  * ============================================================================
  */
 (function () {
@@ -38,27 +38,37 @@
     const closeBtn = document.getElementById('mobile-nav-close');
     if (!toggle || !links) return;
 
+    function closeMobileNav() {
+      links.classList.remove('active');
+      links.classList.remove('open');
+      links.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
     toggle.addEventListener('click', () => {
       links.classList.toggle('active');
       links.classList.toggle('open');
       const expanded = links.classList.contains('active') || links.classList.contains('open');
-      toggle.setAttribute('aria-expanded', expanded);
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      links.setAttribute('aria-hidden', expanded ? 'false' : 'true');
     });
 
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
-        links.classList.remove('active');
-        links.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
+        closeMobileNav();
+        toggle.focus();
       });
     }
 
     links.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        links.classList.remove('active');
-        links.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (links.classList.contains('active') || links.classList.contains('open'))) {
+        closeMobileNav();
+        toggle.focus();
+      }
     });
   }
 
@@ -72,11 +82,17 @@
       overlay.innerHTML = `
         <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
           <div class="cmd-header">
-            <svg class="cmd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="cmd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search (e.g. Rentro, CLI, Base ENS, Contact)..." autocomplete="off" spellcheck="false" />
+            <input type="text" id="cmd-input" class="cmd-input" placeholder="Search UNDICIDE, Rentro, CLI, Base ENS, Contact..." autocomplete="off" spellcheck="false" aria-label="Search portfolio commands and pages" />
+            <button type="button" class="cmd-close-btn" id="cmd-close-btn" aria-label="Close Command Palette">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
           </div>
           <div class="cmd-results" id="cmd-results"></div>
           <div class="cmd-footer">
@@ -95,13 +111,17 @@
 
     const input = overlay.querySelector('#cmd-input');
     const resultsContainer = overlay.querySelector('#cmd-results');
+    const closeBtn = overlay.querySelector('#cmd-close-btn');
     if (!input || !resultsContainer) return;
 
     let selectedIndex = 0;
     let items = [];
+    let lastFocusedEl = null;
 
     // Comprehensive Verified Search Index Data
     const searchIndex = [
+      { title: "UNDICIDE: Digital Books & Tactile Reading Platform (undicide.itsmayank.me)", category: "Flagship Product", badge: "Live", url: "https://undicide.itsmayank.me", external: true },
+      { title: "UNDICIDE Engineering Case Study", category: "Flagship Product", badge: "Case Study", url: "projects/undicide.html" },
       { title: "Download Official Resume (PDF)", category: "Actions", badge: "PDF", url: "/api/resume/download", external: true },
       { title: "Founder Profile & Executive Dossier", category: "Navigation", badge: "Dossier", url: "resume.html" },
       { title: "Open Hacker CLI Terminal (~ / backtick)", category: "System Commands", badge: "CLI Shell", action: "terminal" },
@@ -119,7 +139,9 @@
       { title: "All Projects & Architecture Archive", category: "Navigation", badge: "Archive", url: "projects.html" },
       { title: "Experience & Track Record", category: "Navigation", badge: "Leadership", url: "experience.html" },
       { title: "Technical Skills & Competency Matrix", category: "Navigation", badge: "Skills", url: "skills.html" },
-      { title: "Direct Contact & Encrypted Hub", category: "Navigation", badge: "Contact", url: "contact.html" },
+      { title: "Direct Contact & Communication Hub", category: "Navigation", badge: "Contact", url: "contact.html" },
+      { title: "Terms of Service", category: "Legal", badge: "Legal", url: "terms.html" },
+      { title: "Privacy Policy", category: "Legal", badge: "Legal", url: "privacy.html" },
       { title: "Koii Network (India BD Lead - 2,500+ Community)", category: "Experience", badge: "Leadership", url: "https://koii.network", external: true },
       { title: "Victus Global (Web3 Venture & Protocol Due Diligence)", category: "Experience", badge: "Advisory", url: "https://victusglobal.com", external: true },
       { title: "GitHub: @mayankyadav89", category: "Channels", badge: "OSS", url: "https://github.com/mayankyadav89", external: true },
@@ -129,6 +151,7 @@
     ];
 
     function openPalette() {
+      lastFocusedEl = document.activeElement;
       overlay.classList.add('active');
       input.value = '';
       setTimeout(() => input.focus(), 40);
@@ -137,6 +160,9 @@
 
     function closePalette() {
       overlay.classList.remove('active');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     }
 
     function renderResults(query) {
@@ -232,7 +258,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           if (window.playTactileChime) window.playTactileChime('copy');
-          showToastFeedback(`Copied ${label} to clipboard! ✓`);
+          showToastFeedback(`Copied ${label} to clipboard.`);
         });
       }
     }
@@ -259,6 +285,10 @@
         closePalette();
       }
     });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePalette);
+    }
 
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) closePalette();
