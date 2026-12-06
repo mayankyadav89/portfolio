@@ -4,10 +4,7 @@
   "trailingSlash": false,
   "functions": {
     "api/**/*.js": {
-      "includeFiles": [
-        "storage/**",
-        "resume.pdf"
-      ]
+      "includeFiles": "{storage/**,resume.pdf}"
     }
   },
   "routes": [
