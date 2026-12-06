@@ -19,5 +19,8 @@
     "crypticard"
   ],
   "author": "Mayank Yadav <hello@itsmayank.me>",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
 }

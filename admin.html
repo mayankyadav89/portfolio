@@ -215,12 +215,15 @@
       border: 1px solid rgba(52, 211, 153, 0.4);
       color: #6ee7b7;
     }
+    .alert-banner.info {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
   </style>
 </head>
 <body>
-  <div class="ambient-glow ambient-glow-1"></div>
-  <div class="ambient-glow ambient-glow-2"></div>
-  <div class="grain-overlay"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- Main Admin Wrapper -->
   <div class="admin-container">
@@ -258,7 +261,7 @@
       <form id="admin-login-form">
         <div class="form-group">
           <label class="form-label" for="login-identifier">Superuser Email / Username</label>
-          <input type="text" id="login-identifier" class="form-input" placeholder="hello@itsmayank.me or mayankyadav89" required autocomplete="username">
+          <input type="text" id="login-identifier" class="form-input" placeholder="mayankyadavv353@gmail.com" required autocomplete="username">
         </div>
 
         <div class="form-group">
@@ -274,6 +277,7 @@
 
     <!-- ===== 2. AUTHENTICATED DASHBOARD VIEW ===== -->
     <div id="dashboard-section" style="display: none;">
+      <div id="storage-notice-banner" class="alert-banner info" role="status"></div>
       <div class="admin-grid">
         <!-- Active Resume Card -->
         <div class="admin-card">
@@ -310,7 +314,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               <span>Download Active PDF</span>
             </a>
-            <a href="/resume.html" target="_blank" class="btn btn-secondary btn-sm">
+            <a href="/resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
               <span>View Dossier Page &rarr;</span>
             </a>
           </div>
@@ -398,6 +402,14 @@
       </div>
     </div>
   </div>
+
+  <footer style="max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--text-dim);">
+    <span>&copy; 2026 Mayank Yadav &middot; Founder OS Admin</span>
+    <span style="display: flex; gap: 1.25rem;">
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </span>
+  </footer>
 
   <script src="js/admin-dashboard.js"></script>
 </body>

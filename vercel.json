@@ -2,22 +2,65 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": [
+        "storage/**",
+        "resume.pdf"
+      ]
+    }
+  },
   "routes": [
     {
-      "src": "^/resume\\.pdf$",
-      "dest": "/resume.pdf",
+      "src": "^/admin(?:/resume)?/?$",
+      "dest": "/admin.html",
       "headers": {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": "inline; filename=\"Resume_Mayank_Yadav.pdf\"",
-        "Cache-Control": "public, max-age=0, must-revalidate"
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-cache"
       }
     },
     {
-      "src": "^/api/resume/download$",
+      "src": "^/api/admin/login/?$",
+      "dest": "/api/admin/login"
+    },
+    {
+      "src": "^/api/admin/session/?$",
+      "dest": "/api/admin/session"
+    },
+    {
+      "src": "^/api/admin/logout/?$",
+      "dest": "/api/admin/logout"
+    },
+    {
+      "src": "^/api/admin/change-password/?$",
+      "dest": "/api/admin/change-password"
+    },
+    {
+      "src": "^/api/admin/resume/?$",
+      "dest": "/api/admin/resume"
+    },
+    {
+      "src": "^/api/admin/resume/upload/?$",
+      "dest": "/api/admin/resume/upload"
+    },
+    {
+      "src": "^/api/admin/resume/set-active/?$",
+      "dest": "/api/admin/resume/set-active"
+    },
+    {
+      "src": "^/api/admin/resume/delete/?$",
+      "dest": "/api/admin/resume/delete"
+    },
+    {
+      "src": "^/resume\\.pdf$",
       "dest": "/api/resume/download"
     },
     {
-      "src": "^/api/resume/active$",
+      "src": "^/api/resume/download/?$",
+      "dest": "/api/resume/download"
+    },
+    {
+      "src": "^/api/resume/(?:active|metadata)/?$",
       "dest": "/api/resume/active"
     },
     {

@@ -1,8 +1,9 @@
 {
-  "email": "hello@itsmayank.me",
+  "email": "mayankyadavv353@gmail.com",
   "username": "mayankyadav89",
-  "passwordHash": "cafcb9c5288fb321ca841be6dced58aa78eb8bd7b01ed2eaaf31cbdac256f200d45db61e4e34e9aced6427c8d010c97ae3529d09c3618e196c4a23958a1193f4",
-  "salt": "1f75c5ea8be1f0a6d1dab054b71ac836",
+  "passwordHash": "cc6d63e8d0af13a9dffcc651a7282639166e4ad658cc7c0531d887245ffbda294a8f4175acb3743d02d8d836315f873039c360ffdf35c08fde4dea96b0f1f892",
+  "salt": "86444e253752ef0157568906c16ed757",
   "createdAt": "2026-09-18T05:20:21.731Z",
-  "lastLogin": "2026-09-18T05:20:21.789Z"
+  "lastLogin": "2026-12-05T17:01:03.024Z",
+  "passwordUpdatedAt": "2026-12-05T17:01:02.903Z"
 }

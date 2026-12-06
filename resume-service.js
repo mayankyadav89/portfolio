@@ -89,7 +89,7 @@ function verifyPassword(password, storedHash, salt) {
  */
 function initAdminConfig() {
   const rawAdminPassword = process.env.ADMIN_PASSWORD;
-  const adminEmail = process.env.ADMIN_EMAIL || 'hello@itsmayank.me';
+  const adminEmail = process.env.ADMIN_EMAIL || 'mayankyadavv353@gmail.com';
 
   if (rawAdminPassword && typeof rawAdminPassword === 'string' && rawAdminPassword.trim().length >= 8) {
     if (!fs.existsSync(ADMIN_CONFIG_FILE)) {

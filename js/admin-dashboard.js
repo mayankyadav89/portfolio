@@ -35,6 +35,7 @@
   const uploadSubmitBtn = document.getElementById('upload-submit-btn');
   const historyTableBody = document.getElementById('history-table-body');
   const versionCountBadge = document.getElementById('version-count-badge');
+  const storageNoticeBanner = document.getElementById('storage-notice-banner');
 
   let selectedFile = null;
   let authToken = null;
@@ -86,18 +87,37 @@
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  async function parseJsonResponse(res) {
+    const text = await res.text();
+    if (!text) return {};
+    try {
+      return JSON.parse(text);
+    } catch {
+      return {
+        success: false,
+        error: res.status === 413
+          ? 'Upload payload exceeds the 4.5 MB serverless limit. Use a PDF under 3.2 MB.'
+          : (text.slice(0, 180) || `HTTP ${res.status}`)
+      };
+    }
+  }
+
   // Session Check
   async function checkSession() {
     try {
       const res = await fetch('/api/admin/session', {
+        credentials: 'same-origin',
         headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       if (data.authenticated) {
         showDashboard();
         loadTelemetry();
       } else {
         showLogin();
+        if (data.configured === false && data.error) {
+          showAlert(data.error, 'error');
+        }
       }
     } catch (err) {
       console.error('[Admin] Session check error:', err);
@@ -132,6 +152,7 @@
         try {
           const res = await fetch('/api/admin/login', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               identifier: loginIdentifier.value.trim(),
@@ -139,7 +160,7 @@
             })
           });
 
-          const data = await res.json();
+          const data = await parseJsonResponse(res);
           if (data.success) {
             authToken = data.token;
             loginForm.reset();
@@ -164,6 +185,7 @@
         try {
           await fetch('/api/admin/logout', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
           });
         } catch (e) {}
@@ -224,31 +246,37 @@
         try {
           const reader = new FileReader();
           reader.onload = async () => {
-            const base64Data = reader.result;
-            const res = await fetch('/api/admin/resume/upload', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {})
-              },
-              body: JSON.stringify({
-                filename: selectedFile.name,
-                fileData: base64Data,
-                notes: uploadNotes.value.trim(),
-                setAsActive: setActiveCheckbox.checked
-              })
-            });
+            try {
+              const base64Data = reader.result;
+              const res = await fetch('/api/admin/resume/upload', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                  'Content-Type': 'application/json',
+                  ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {})
+                },
+                body: JSON.stringify({
+                  filename: selectedFile.name,
+                  fileData: base64Data,
+                  notes: uploadNotes.value.trim(),
+                  setAsActive: setActiveCheckbox.checked
+                })
+              });
 
-            const data = await res.json();
-            if (data.success) {
-              showAlert(data.message || 'Resume uploaded and set as active.', 'success');
-              resetUploadForm();
-              loadTelemetry();
-            } else {
-              showAlert(data.error || 'Upload failed.');
+              const data = await parseJsonResponse(res);
+              if (data.success) {
+                showAlert(data.message || 'Resume uploaded and set as active.', 'success');
+                resetUploadForm();
+                loadTelemetry();
+              } else {
+                showAlert(data.error || 'Upload failed.');
+              }
+            } catch (err) {
+              showAlert('Upload failed: ' + err.message);
+            } finally {
+              uploadSubmitBtn.disabled = false;
+              uploadSubmitBtn.innerHTML = '<span>Upload &amp; Set Active &rarr;</span>';
             }
-            uploadSubmitBtn.disabled = false;
-            uploadSubmitBtn.innerHTML = '<span>Upload &amp; Set Active &rarr;</span>';
           };
           reader.onerror = () => {
             showAlert('Failed to read file.');
@@ -302,9 +330,10 @@
   async function loadTelemetry() {
     try {
       const res = await fetch('/api/admin/resume', {
+        credentials: 'same-origin',
         headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
       });
-      const resData = await res.json();
+      const resData = await parseJsonResponse(res);
 
       if (!resData.success) {
         if (res.status === 401) {
@@ -315,7 +344,16 @@
         return;
       }
 
-      const { activeVersion: active, history, activeVersionId } = resData.data;
+      const { activeVersion: active, history, activeVersionId, stats } = resData.data;
+
+      if (storageNoticeBanner) {
+        if (stats && stats.storageNotice) {
+          storageNoticeBanner.textContent = stats.storageNotice;
+          storageNoticeBanner.style.display = 'block';
+        } else {
+          storageNoticeBanner.style.display = 'none';
+        }
+      }
 
       // Update Active Card
       if (active) {
@@ -408,13 +446,14 @@
     try {
       const res = await fetch('/api/admin/resume/set-active', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
           ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {})
         },
         body: JSON.stringify({ versionId })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       if (data.success) {
         showAlert(data.message || 'Active version updated.', 'success');
         loadTelemetry();
@@ -431,13 +470,14 @@
     try {
       const res = await fetch('/api/admin/resume/delete', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
           ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {})
         },
         body: JSON.stringify({ versionId })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       if (data.success) {
         showAlert('Version deleted.', 'success');
         loadTelemetry();

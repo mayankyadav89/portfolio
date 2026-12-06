@@ -1,38 +1,33 @@
-const fs = require('fs');
-const path = require('path');
+const { requireMethod, sendJson } = require('../../lib/admin-auth');
+const { getResumeBuffer } = require('../../lib/resume-storage');
 
-module.exports = (req, res) => {
-  const candidatePaths = [
-    path.join(process.cwd(), 'resume.pdf'),
-    path.join(process.cwd(), 'Resume mayank yadav.pdf'),
-    path.join(process.cwd(), 'Resume_mayank_yadav.pdf'),
-    path.join(process.cwd(), 'storage', 'resume', 'current.pdf')
-  ];
-
-  let filePath = null;
-  for (const p of candidatePaths) {
-    if (fs.existsSync(p)) {
-      filePath = p;
-      break;
-    }
-  }
-
-  if (!filePath) {
-    res.status(404).json({ error: 'Resume PDF document not found on server.' });
-    return;
-  }
+module.exports = async function handler(req, res) {
+  if (!requireMethod(req, res, ['GET', 'HEAD'])) return;
 
   try {
-    const fileStat = fs.statSync(filePath);
-    const fileBuffer = fs.readFileSync(filePath);
+    const urlObj = new URL(req.url || '/', 'http://localhost');
+    const versionId = (req.query && req.query.v) || urlObj.searchParams.get('v') || null;
 
+    const result = await getResumeBuffer(versionId);
+    if (result.invalidId) {
+      return sendJson(res, 400, { error: 'Invalid version ID' }, { noindex: false });
+    }
+    if (!result.found || !result.buffer) {
+      return sendJson(res, 404, { error: 'Resume file not found' }, { noindex: false });
+    }
+
+    res.statusCode = 200;
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Length', fileStat.size);
     res.setHeader('Content-Disposition', 'inline; filename="Resume_Mayank_Yadav.pdf"');
+    res.setHeader('Content-Length', result.buffer.length);
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
-
-    res.status(200).send(fileBuffer);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (req.method === 'HEAD') {
+      return res.end();
+    }
+    return res.end(result.buffer);
   } catch (err) {
-    res.status(500).json({ error: 'Internal server error delivering resume file.' });
+    console.error('[api/resume/download] Error:', err);
+    return sendJson(res, 500, { error: 'Failed to read resume file' }, { noindex: false });
   }
 };

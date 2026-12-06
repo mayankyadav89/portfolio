@@ -517,12 +517,12 @@
 
     function resize() {
       const rect = mount.getBoundingClientRect();
-      size = Math.min(Math.max(rect.width || 96, 64), 160);
+      size = Math.min(Math.max(rect.width || 44, 40), 160);
       canvas.width = size * dpr;
       canvas.height = size * dpr;
       canvas.style.width = size + 'px';
       canvas.style.height = size + 'px';
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
     window.addEventListener('resize', debounce(resize, 200));
@@ -814,14 +814,15 @@
               return;
             }
 
+            const startVal = Math.floor(targetVal * 0.78);
             let startTime = null;
-            const duration = 650;
+            const duration = 260;
 
             function countUp(timestamp) {
               if (!startTime) startTime = timestamp;
               const progress = Math.min((timestamp - startTime) / duration, 1);
               const ease = 1 - Math.pow(1 - progress, 3);
-              const current = Math.floor(ease * targetVal);
+              const current = Math.floor(startVal + ease * (targetVal - startVal));
 
               el.textContent = current.toLocaleString() + suffix;
 

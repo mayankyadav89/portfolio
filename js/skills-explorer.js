@@ -54,8 +54,8 @@
 
       html += `
             </div>
-            <div class="skills-search-wrapper" style="position: relative; min-width: 220px; flex: 1; max-width: 320px;">
-              <input type="text" id="skills-search-input" class="skills-search-input" placeholder="Filter competencies (e.g. PostGIS, NLP)..." value="${escapeHtml(this.searchQuery)}" style="width: 100%; background: rgba(15, 15, 22, 0.7); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 20px; padding: 0.45rem 1rem 0.45rem 2rem; color: #fff; font-size: 0.8rem; font-family: var(--font-mono, monospace); outline: none;" />
+            <div class="skills-search-wrapper">
+              <input type="text" id="skills-search-input" class="skills-search-input" placeholder="Filter competencies (e.g. PostGIS, NLP)..." value="${escapeHtml(this.searchQuery)}" style="width: 100%; background: rgba(15, 15, 22, 0.85); border: 1px solid rgba(167, 139, 250, 0.28); border-radius: 20px; padding: 0.5rem 1rem 0.5rem 2.15rem; color: #fff; font-size: 0.82rem; font-family: var(--font-mono, monospace); outline: none;" />
               <svg style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
           </div>
